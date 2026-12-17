@@ -1,32 +1,31 @@
 import Header from "./Components/header";
 import ProductList from "./Components/ProductList";
-import ProductFrom from "./Components/ProductForm";
-import {useState} from "react";
-import {useContext} from "react";
+import ProductForm from "./Components/ProductForm";
+import { useContext } from "react";
 import InventoryContext from "./InventoryContexts.jsx";
 
 function App() {
-  const [Count , SetCount] = useState(0);
-  const {editProduct} = useContext(InventoryContext);
-  return(
-    <div>
-      <h1>{Count}</h1>
 
-      <button onClick={()=>{SetCount(Count + 1)}}>INCREASE</button>
-      <button onClick={()=>{SetCount(Count - 1)}}>DECREASE</button>
-      
-      <Header/>
-      <hr />
-      <br>
-      </br>
-      <ProductFrom key={editProduct?.id || "new"}/>
-      <hr />
-      <br></br>
-      <ProductList/>
-      
-   
-    </div>
-  )
+    const { editProduct, loading, error } = useContext(InventoryContext);
+
+    if (loading) {
+        return <h2>Loading products...</h2>;
+    }
+
+    return (
+        <div>
+            <Header />
+            <hr />
+
+            {error && <p>{error}</p>}
+
+            <ProductForm key={editProduct?.id || "new"} />
+
+            <hr />
+
+            <ProductList />
+        </div>
+    );
 }
 
 export default App;

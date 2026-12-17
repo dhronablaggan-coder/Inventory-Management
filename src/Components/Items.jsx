@@ -1,40 +1,66 @@
-function Items({product , OnDelete , quantChange , onEdit}){
-    return(
+
+function Items({ product, OnDelete, quantChange, onEdit }) {
+
+    const handleDelete = async () => {
+        try {
+            await OnDelete(product.id);
+        } catch (error) {
+            alert(error.message);
+        }
+    };
+
+    const handleQuantityChange = async (amount) => {
+        try {
+            await quantChange(product.id, amount);
+        } catch (error) {
+            alert(error.message);
+        }
+    };
+
+    return (
         <div>
 
-            <br></br>
-            <hr></hr>
-            <p>product : {product.name}</p>
-       
-            <p>category : {product.category}</p>
-           
-            <p>price : {product.price}</p>
-           
-            <p>quantity : {product.quantity}</p>
+            <br />
+            <hr />
 
-            <p>Total value : {product.price * product.quantity}</p>
+            <p>Product: {product.name}</p>
+            <p>Category: {product.category}</p>
+            <p>Price: {product.price}</p>
+            <p>Quantity: {product.quantity}</p>
 
+            <p>
+                Total value: {product.price * product.quantity}
+            </p>
 
             {
-                product.quantity === 0 ?(
+                product.quantity === 0 ? (
                     <p>Out of Stock</p>
-                ) : product.quantity <=5 ?(
+                ) : product.quantity <= 5 ? (
                     <p>Low Stock</p>
-                ): null
+                ) : null
             }
-           
 
-      <button onClick ={()=>onEdit(product)}>Edit Item</button>
-      <button onClick={()=>OnDelete(product.id)}>DeleteItem</button>
+            <button onClick={() => onEdit(product)}>
+                Edit Item
+            </button>
 
-      <button onClick={()=>quantChange(product.id , 1)}>
-        +</button>
+            <button onClick={handleDelete}>
+                Delete Item
+            </button>
 
-      <button disabled={product.quantity === 0} onClick={()=>quantChange(product.id , -1)}>
-        -</button>
+            <button onClick={() => handleQuantityChange(1)}>
+                +
+            </button>
+
+            <button
+                disabled={product.quantity === 0}
+                onClick={() => handleQuantityChange(-1)}
+            >
+                -
+            </button>
 
         </div>
-    )
+    );
 }
 
 export default Items;

@@ -1,43 +1,41 @@
+
 import Items from "./Items";
-import {useState} from "react";
-import {v4 as uuidv4} from "uuid";
 import InventoryContext from "../InventoryContexts";
-import {useContext} from "react";
+import { useContext } from "react";
 
-
-
-function ProductList(){
+function ProductList() {
 
     const {
-
         Products,
-        addProduct,
         deleteProduct,
         changeQuantity,
         startEdit,
+        loading
     } = useContext(InventoryContext);
-    
 
-  
+    if (loading) {
+        return <h2>Loading products...</h2>;
+    }
 
-    return(
+    return (
         <div>
             <h1>Product List</h1>
 
-            <button onClick={addProduct}>add products</button>
-            {
-                Products.map((product)=>{
-                    return(
-                    <Items key={product.id} product={product} OnDelete={deleteProduct} quantChange={changeQuantity} onEdit={startEdit}/>
-                    )
-
-                })
-            }
-
-            
+            {Products.length === 0 ? (
+                <p>No products available. Add your first product!</p>
+            ) : (
+                Products.map((product) => (
+                    <Items
+                        key={product.id}
+                        product={product}
+                        OnDelete={deleteProduct}
+                        quantChange={changeQuantity}
+                        onEdit={startEdit}
+                    />
+                ))
+            )}
         </div>
-    )
+    );
 }
-    
 
 export default ProductList;
