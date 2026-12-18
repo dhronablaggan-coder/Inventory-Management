@@ -55,7 +55,7 @@ export const deleteProduct = (id) => {
 
 // UPDATE STOCK
 export const updateStock = (id, delta) => {
-    return request(`${BASE_URL}/${id}/stock`, {
+    return request(`${BASE_URL}/${id}/stocks`, {
         method: "PATCH",
         body: JSON.stringify({ delta })
     });
